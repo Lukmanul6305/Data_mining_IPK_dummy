@@ -1,0 +1,118 @@
+Jumlah data: 141 | atribut: 9 | kelas: [np.int64(1), np.int64(2), np.int64(3), np.int64(4)]
+Distribusi kelas:
+  1 (Tidak memuaskan): 36
+  2 (Memuaskan): 28
+  3 (Sangat memuaskan): 70
+  4 (Cumlaude): 7
+
+=== Gain dan Gain Ratio per atribut (dasar pemilihan akar C4.5) ===
+        atribut   gain  gain_ratio
+          toefl 0.3306      0.3462
+    jam_belajar 0.2697      0.1729
+pendidikan_ayah 0.2041      0.0864
+ pekerjaan_ayah 0.0885      0.0448
+ pendidikan_ibu 0.0687      0.0298
+  pekerjaan_ibu 0.0494      0.0254
+ tempat_tinggal 0.0135      0.0136
+  jenis_kelamin 0.0058      0.0060
+    daerah_asal 0.0038      0.0038
+Atribut akar (Gain tertinggi): toefl
+
+=== C4.5 (Decision Tree) - 10-fold cross validation ===
+Confusion matrix (baris = sebenarnya, kolom = prediksi):
+    1   2   3  4
+1  28   5   3  0
+2  11   9   8  0
+3   2  10  56  2
+4   0   0   3  4
+Akurasi: 68.79%
+  Kelas 1 (Tidak memuaskan): precision  68.3% | recall  77.8%
+  Kelas 2 (Memuaskan): precision  37.5% | recall  32.1%
+  Kelas 3 (Sangat memuaskan): precision  80.0% | recall  80.0%
+  Kelas 4 (Cumlaude): precision  66.7% | recall  57.1%
+
+=== Naive Bayes - 10-fold cross validation ===
+Confusion matrix (baris = sebenarnya, kolom = prediksi):
+    1  2   3  4
+1  27  7   2  0
+2   6  5  17  0
+3   1  4  65  0
+4   0  0   6  1
+Akurasi: 69.50%
+  Kelas 1 (Tidak memuaskan): precision  79.4% | recall  75.0%
+  Kelas 2 (Memuaskan): precision  31.2% | recall  17.9%
+  Kelas 3 (Sangat memuaskan): precision  72.2% | recall  92.9%
+  Kelas 4 (Cumlaude): precision 100.0% | recall  14.3%
+
+=== Perbandingan ===
+C4.5 (Decision Tree): akurasi 68.79%
+Naive Bayes: akurasi 69.50%
+Akurasi tertinggi: Naive Bayes
+
+=== Aturan pohon keputusan (model dilatih pada seluruh data) ===
+|--- toefl_Cukup <= 0.50
+|   |--- jam_belajar_3 <= 0.50
+|   |   |--- pendidikan_ayah_S2 <= 0.50
+|   |   |   |--- pendidikan_ayah_S1 <= 0.50
+|   |   |   |   |--- jam_belajar_1 <= 0.50
+|   |   |   |   |   |--- class: 1
+|   |   |   |   |--- jam_belajar_1 >  0.50
+|   |   |   |   |   |--- class: 1
+|   |   |   |--- pendidikan_ayah_S1 >  0.50
+|   |   |   |   |--- jam_belajar_2 <= 0.50
+|   |   |   |   |   |--- class: 2
+|   |   |   |   |--- jam_belajar_2 >  0.50
+|   |   |   |   |   |--- class: 3
+|   |   |--- pendidikan_ayah_S2 >  0.50
+|   |   |   |--- pendidikan_ibu_SMA <= 0.50
+|   |   |   |   |--- class: 3
+|   |   |   |--- pendidikan_ibu_SMA >  0.50
+|   |   |   |   |--- class: 2
+|   |--- jam_belajar_3 >  0.50
+|   |   |--- pekerjaan_ayah_SW <= 0.50
+|   |   |   |--- pendidikan_ayah_S2 <= 0.50
+|   |   |   |   |--- pekerjaan_ayah_BRH <= 0.50
+|   |   |   |   |   |--- class: 3
+|   |   |   |   |--- pekerjaan_ayah_BRH >  0.50
+|   |   |   |   |   |--- class: 3
+|   |   |   |--- pendidikan_ayah_S2 >  0.50
+|   |   |   |   |--- class: 3
+|   |   |--- pekerjaan_ayah_SW >  0.50
+|   |   |   |--- class: 2
+|--- toefl_Cukup >  0.50
+|   |--- pendidikan_ayah_S1 <= 0.50
+|   |   |--- pendidikan_ayah_SMA <= 0.50
+|   |   |   |--- daerah_asal_KT <= 0.50
+|   |   |   |   |--- class: 3
+|   |   |   |--- daerah_asal_KT >  0.50
+|   |   |   |   |--- jam_belajar_3 <= 0.50
+|   |   |   |   |   |--- class: 2
+|   |   |   |   |--- jam_belajar_3 >  0.50
+|   |   |   |   |   |--- class: 3
+|   |   |--- pendidikan_ayah_SMA >  0.50
+|   |   |   |--- class: 3
+|   |--- pendidikan_ayah_S1 >  0.50
+|   |   |--- jam_belajar_3 <= 0.50
+|   |   |   |--- tempat_tinggal_Kost <= 0.50
+|   |   |   |   |--- class: 3
+|   |   |   |--- tempat_tinggal_Kost >  0.50
+|   |   |   |   |--- class: 3
+|   |   |--- jam_belajar_3 >  0.50
+|   |   |   |--- class: 4
+
+
+=== Contoh prediksi mahasiswa baru (Naive Bayes) ===
+jenis_kelamin          0
+jam_belajar            3
+pendidikan_ayah       S1
+pekerjaan_ayah       PNS
+pendidikan_ibu       SMA
+pekerjaan_ibu        IRT
+daerah_asal           KT
+tempat_tinggal      Ortu
+toefl              Cukup
+  P(kelas 1 - Tidak memuaskan) = 0.0%
+  P(kelas 2 - Memuaskan) = 5.3%
+  P(kelas 3 - Sangat memuaskan) = 76.2%
+  P(kelas 4 - Cumlaude) = 18.5%
+Prediksi: Sangat memuaskan

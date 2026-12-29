@@ -1,0 +1,29 @@
+{% extends "base.html" %}{% block judul %}Model{% endblock %}{% block isi %}
+<section class="head"><div><p class="eye">EVALUASI MODEL</p><h1>Hasil 10-Fold
+            Cross Validation</h1><p class="sub">Seed CV saat ini: {{ hasil.seed
+            }}. Klik tombol untuk mengacak ulang pembagian fold.</p></div>
+    <form method="post" action="{{ url_for('jalankan') }}"><button
+            class="btn">Jalankan ulang model</button></form></section>
+<section class="grid">{% for nama, m in hasil.model.items() %}
+    <article class="card"><h2 class="serif">{{ nama }}</h2><p
+            class="mut">Akurasi {{ m.acc|string|replace('.', ',') }}%</p>
+        <div class="tw" style="max-height:none"><table><thead><tr><th>Asli \
+                            Prediksi</th>{% for k in range(1,5) %}<th>{{ k
+                            }}</th>{% endfor %}</tr></thead><tbody>
+                    {% for i in range(4) %}<tr><th>{{ i + 1 }}</th>{% for v in
+                        m.cm[i] %}<td class="c h{{ [(v / 14)|int, 5]|min }}">{{
+                            v }}</td>{% endfor %}</tr>{% endfor
+                    %}</tbody></table></div>
+        <table
+            style="margin-top:16px"><thead><tr><th>Kelas</th><th>Precision</th><th>Recall</th></tr></thead><tbody>{%
+                for i in range(4) %}<tr><td>{{ nama_kelas[i + 1] }}</td><td>{{
+                        m.p[i] }}%</td><td>{{ m.r[i] }}%</td></tr>{% endfor
+                %}</tbody></table></article>{% endfor %}
+    <article class="card"><h2 class="serif">Gain semua atribut</h2><p
+            class="mut">Urut dari yang paling berpengaruh.</p>
+        {% for g in hasil.gain %}<div class="row"><span>{{
+                nama_atribut[g.atribut] }}</span><progress class="track"
+                max="100"
+                value="{{ g.gain / hasil.gain[0].gain * 100 }}"></progress><b>{{
+                '%.3f'|format(g.gain) }}</b></div>{% endfor
+        %}</article></section>{% endblock %}

@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% block judul %}Dataset{% endblock %}{% block isi %}
+<section class="head"><div><p class="eye">DATASET</p><h1>Data Mahasiswa</h1><p
+            class="sub">Data dummy buatan sendiri mengikuti struktur jurnal.
+            Tampil {{ baris|length }} baris.</p></div></section>
+<div class="chips"><a href="{{ url_for('dataset') }}"
+        class="{{ 'on' if not kelas }}">Semua</a>{% for k, n in
+    nama_kelas.items() %}<a href="{{ url_for('dataset', kelas=k) }}"
+        class="{{ 'on' if kelas == k }}">{{ k }} · {{ n }}</a>{% endfor %}</div>
+<div class="tw"><table><thead><tr>{% for k in kolom %}<th>{{ nama_atribut.get(k,
+                    k|upper) }}</th>{% endfor %}</tr></thead>
+        <tbody>{% for b in baris %}<tr>{% for k in kolom %}<td>{{ b[k] }}</td>{%
+                endfor %}</tr>{% endfor %}</tbody></table></div>{% endblock %}

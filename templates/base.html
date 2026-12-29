@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport"
+            content="width=device-width, initial-scale=1">
+        <title>{% block judul %}Dashboard{% endblock %} | IPKMiner</title>
+        <link rel="stylesheet"
+            href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+        <link rel="stylesheet"
+            href="{{ url_for('static', filename='style.css') }}"></head>
+    <body>
+        <header class="top"><div class="bar">
+                <a class="brand" href="{{ url_for('dashboard') }}"><span
+                        class="logo"><svg width="22" height="22"
+                            viewBox="0 0 24 24" fill="none" stroke="#FFF8EE"
+                            stroke-width="2" stroke-linecap="round"
+                            aria-hidden="true"><path
+                                d="M4 20V10M10 20V4M16 20v-7M22 20H2" /></svg></span><span>IPK<b>Miner</b></span></a>
+                <nav class="nv" aria-label="Navigasi utama">{% for ep, nama in
+                    menu %}<a href="{{ url_for(ep) }}"
+                        class="{{ 'on' if request.endpoint == ep }}" {% if
+                        request.endpoint == ep %}aria-current="page" {% endif
+                        %}>{{ nama }}</a>{% endfor %}</nav>
+                <div class="user"><span><b>Lukmanul
+                            Hakim</b>14523020</span><span
+                        class="av">LH</span></div>
+            </div></header>
+        <main>{% block isi %}{% endblock %}</main>
+    </body></html>

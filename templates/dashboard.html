@@ -1,0 +1,38 @@
+{% extends "base.html" %}{% block isi %}
+<section class="head"><div><p class="eye">DATA MINING ·
+            KLASIFIKASI</p><h1>Prediksi Tingkat IPK Mahasiswa</h1>
+        <p class="sub">Bandingkan C4.5 dan Naive Bayes pada {{ total }} data
+            dummy dengan 10-fold cross validation.</p></div>
+    <form method="post" action="{{ url_for('jalankan') }}"><button
+            class="btn">Jalankan ulang model</button></form></section>
+<section class="kpis">
+    <article class="card kpi"><p>Total data</p><div class="v">{{ total
+            }}</div><small>{{ n_atribut }} atribut · 4 kelas
+            IPK</small></article>
+    {% for nama, m in hasil.model.items() %}<article
+        class="card kpi {{ 'hot' if nama == terbaik }}"><p>Akurasi {{ nama
+            }}</p><div class="v">{{ m.acc|string|replace('.', ',')
+            }}%</div><small>{{ 'Akurasi tertinggi' if nama == terbaik else
+            'Seed CV: ' ~ hasil.seed }}</small></article>{% endfor %}
+    <article class="card kpi"><p>Atribut terpenting</p><div class="v">{{
+            nama_atribut[gain[0].atribut] }}</div><small>Gain tertinggi: {{
+            '%.4f'|format(gain[0].gain) }}</small></article></section>
+<section class="grid">
+    <article class="card"><h2 class="serif">Distribusi kelas IPK</h2><p
+            class="mut">Kelas cumlaude sengaja sangat sedikit, seperti pada
+            jurnal.</p>
+        {% for k, n in dist.items() %}<div class="row"><span>{{ nama_kelas[k]
+                }}</span><progress class="track" max="100"
+                value="{{ n / maks * 100 }}"></progress><b>{{ n }}</b></div>{%
+        endfor %}</article>
+    <article class="card"><h2 class="serif">Gain atribut teratas</h2><p
+            class="mut">Dasar pemilihan akar pohon C4.5.</p>
+        {% for g in gain %}<div class="row"><span>{{ nama_atribut[g.atribut]
+                }}</span><progress class="track" max="100"
+                value="{{ g.gain / gain[0].gain * 100 }}"></progress><b>{{
+                '%.3f'|format(g.gain) }}</b></div>{% endfor %}</article>
+    <article class="card warm"><h2 class="serif">Coba prediksi</h2><p
+            class="mut">Masukkan data mahasiswa baru dan lihat prediksi Naive
+            Bayes.</p><a class="btn" href="{{ url_for('prediksi') }}">Buka
+            halaman prediksi</a></article>
+</section>{% endblock %}

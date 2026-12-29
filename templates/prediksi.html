@@ -1,0 +1,21 @@
+{% extends "base.html" %}{% block judul %}Prediksi{% endblock %}{% block isi %}
+<section class="head"><div><p class="eye">PREDIKSI</p><h1>Prediksi Mahasiswa
+            Baru</h1><p class="sub">Isi semua atribut, lalu model Naive Bayes
+            menghitung peluang tiap kelas IPK.</p></div></section>
+<section class="grid"><form class="card warm" method="post"
+        action="{{ url_for('prediksi') }}">
+        {% for a, pilihan in opsi.items() %}<label>{{ nama_atribut[a] }}<select
+                name="{{ a }}">{% for v, l in pilihan %}<option value="{{ v }}"
+                    {{ 'selected' if nilai.get(a) == v }}>{{ l }}</option>{%
+                endfor %}</select></label>{% endfor %}
+        <button class="btn sm">Prediksi sekarang</button></form>
+    <article class="card"><h2 class="serif">Hasil prediksi</h2>
+        {% if error %}<p class="err">{{ error }}</p>{% elif hasil_pred %}<p
+            class="mut">Prediksi Naive Bayes:</p><p class="serif"
+            style="font-size:34px;margin:0 0 20px;color:var(--cl)">{{
+            nama_kelas[hasil_pred.kelas] }}</p>
+        {% for k, p in hasil_pred.prob %}<div class="row"><span>{{ nama_kelas[k]
+                }}</span><progress class="track" max="100"
+                value="{{ p }}"></progress><b>{{ p }}%</b></div>{% endfor %}
+        {% else %}<p class="mut">Hasil prediksi akan tampil di sini setelah Anda
+            menekan tombol.</p>{% endif %}</article></section>{% endblock %}
